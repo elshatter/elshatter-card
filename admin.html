@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كارت الشاطر — لوحة المحل</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#14181D;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px 50px}
+.word{font-size:13px;letter-spacing:6px;font-weight:800;color:#E8B84B;text-align:center}
+.sub{text-align:center;color:#9AA3AD;font-size:13px;margin-top:8px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#E8B84B,transparent);margin:22px 0 0;opacity:.6}
+.count{margin-top:26px;background:#1B2128;border:1px solid #262F39;padding:20px}
+.count b{display:block;font-size:44px;color:#E8B84B;line-height:1;direction:ltr;text-align:right}
+.count span{color:#9AA3AD;font-size:13px}
+h2{font-size:15px;color:#E8B84B;margin:34px 0 12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:right;color:#7E8792;font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid #262F39}
+td{padding:12px 6px;border-bottom:1px solid #1E252D;vertical-align:middle}
+td.num{direction:ltr;text-align:left;color:#9AA3AD;font-size:13px}
+td.pts{color:#E8B84B;font-weight:800;direction:ltr;text-align:left}
+.empty{color:#7E8792;font-size:13px;padding:18px 6px}
+.box{background:#1B2128;border:1px solid #262F39;padding:18px;margin-top:14px}
+textarea{width:100%;min-height:96px;background:#14181D;border:1px solid #2E3742;color:#fff;font:inherit;padding:12px;resize:vertical;outline:none}
+.btn{display:block;width:100%;height:50px;line-height:50px;text-align:center;background:#E8B84B;color:#14181D;font-weight:800;font-size:15px;border:0;margin-top:12px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #E8B84B;color:#E8B84B}
+.note{color:#9AA3AD;font-size:12.5px;line-height:1.7;margin-top:12px}
+.toast{color:#E8B84B;font-size:12.5px;margin-top:10px;min-height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="word">EL SHATTER</div>
+  <div class="rule"></div>
+  <div class="sub">كارت الشاطر · لوحة المحل</div>
+
+  <div class="count"><b id="count">…</b><span>عضو في الكارت</span></div>
+
+  <h2>الأعضاء</h2>
+  <table>
+    <thead><tr><th>الاسم</th><th>الموبايل</th><th style="text-align:left">الأختام</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="3" class="empty">بيتحمّل…</td></tr></tbody>
+  </table>
+
+  <h2>رسالة لأصحاب الكارت</h2>
+  <div class="box">
+    <textarea id="msg" placeholder="اكتب الرسالة اللي عايزها توصل على كارت العميل…"></textarea>
+    <button class="btn" id="copy">انسخ الرسالة</button>
+    <a class="btn ghost" id="portal" target="_blank" rel="noopener" href="https://www.memberpass.co.uk/app/pass-groups/a8be9051-90b9-4d78-8c64-1e1bb3126ade/notifications">افتح صفحة الإشعارات في MemberPass</a>
+    <div class="toast" id="toast"></div>
+    <div class="note">الإرسال نفسه من بوابة MemberPass: الصق الرسالة هناك، اختار «كل الأعضاء» أو عضو واحد، وابعت. الرسالة بتوصل على كارت المحفظة عند العميل.</div>
+  </div>
+</div>
+<script src="api.js"></script>
+<script>
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function key(){var m=location.search.match(/[?&]k=([^&]+)/);return m?decodeURIComponent(m[1]):'';}
+function render(d){
+  if(!d||!d.ok){$('rows').innerHTML='<tr><td colspan="3" class="empty">مش قادرين نقرا البيانات دلوقتي.</td></tr>';$('count').textContent='—';return;}
+  $('count').textContent=d.count;
+  if(!d.rows.length){$('rows').innerHTML='<tr><td colspan="3" class="empty">مفيش أعضاء لسه.</td></tr>';return;}
+  $('rows').innerHTML=d.rows.map(function(r){
+    return '<tr><td>'+esc(r.name)+'</td><td class="num">'+esc(r.phone)+'</td><td class="pts">'+esc(r.points)+'</td></tr>';
+  }).join('');
+}
+call('admin',{key:key()}).then(render).catch(function(){render(null);});
+$('copy').addEventListener('click',function(){
+  var t=$('msg'); if(!t.value.trim()){$('toast').textContent='اكتب الرسالة الأول.';return;}
+  t.select(); t.setSelectionRange(0,99999);
+  var done=function(){$('toast').textContent='اتنسخت. الصقها في صفحة الإشعارات.';};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand('copy');done();});}
+  else {document.execCommand('copy');done();}
+});
+</script>
+</body>
+</html>
