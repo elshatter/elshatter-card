@@ -1,4 +1,4 @@
-var API = 'https://script.google.com/macros/s/AKfycbx4XXMlWQOsbhroJp1MN8aOAzwHYlNjnR5kMItBtjf4JcsZn9-XQMbIDRRe_FR_ZvBs/exec';
+var API = 'https://xhldbraabjgonhwcxujl.supabase.co/functions/v1/stamp';
 
 // The shop's own copy of the data lives in Supabase. MemberPass stays the source of the
 // number on the wallet pass; Supabase keeps the record the shop owns.
