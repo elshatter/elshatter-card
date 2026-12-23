@@ -116,41 +116,52 @@ function errText(code){
   if(code==='unknown_member') return 'مفيش كارت بالرقم ده.';
   return 'مش قادرين نسجل الختم دلوقتي، جرّب تاني بعد شوية.';
 }
-// The member's name is drawn here, on their own phone, because only the browser shapes Arabic
-// correctly. It becomes a transparent strip-sized image that the pass artwork sits under.
-function inkBox(x, x0, y0, w, h){
-  var d=x.getImageData(x0,y0,w,h).data, minx=1e9,maxx=-1,miny=1e9,maxy=-1;
+// The member's name is drawn here, on their own phone: only a browser shapes Arabic properly.
+// Size comes from the height of the letters' body (thin ascenders, alefs and dots are ignored),
+// so an Arabic name reads the same size as a Latin one instead of shrinking to fit its tall letters.
+function inkStats(x, x0, y0, w, h){
+  var d=x.getImageData(x0,y0,w,h).data, rows=[], minx=1e9,maxx=-1,miny=1e9,maxy=-1;
   for(var y=0;y<h;y++){
-    var row=y*w*4;
+    var n=0, row=y*w*4;
     for(var px=0;px<w;px++){
-      if(d[row+px*4+3]>10){ if(px<minx)minx=px; if(px>maxx)maxx=px; if(y<miny)miny=y; if(y>maxy)maxy=y; }
+      if(d[row+px*4+3]>10){ n++; if(px<minx)minx=px; if(px>maxx)maxx=px; if(y<miny)miny=y; if(y>maxy)maxy=y; }
     }
+    rows.push(n);
   }
-  return maxx<0?null:{x1:minx+x0,x2:maxx+x0,y1:miny+y0,y2:maxy+y0};
+  if(maxx<0) return null;
+  var maxC=0; for(var i=0;i<rows.length;i++) if(rows[i]>maxC) maxC=rows[i];
+  var floorC=Math.max(2,Math.round(maxC*0.25)), b1=-1, b2=-1;
+  for(var i=0;i<rows.length;i++){ if(rows[i]>=floorC){ if(b1<0) b1=i; b2=i; } }
+  return {x1:minx+x0,x2:maxx+x0,y1:miny+y0,y2:maxy+y0,body1:b1+y0,body2:b2+y0};
 }
 function nameLayer(name){
   try{
     var W=1125,H=369,c=document.createElement('canvas'); c.width=W; c.height=H;
     var x=c.getContext('2d'); if(!x) return '';
-    var font=function(s){return 'bold '+s+'px -apple-system,"SF Pro Text","Segoe UI",Tahoma,Arial,sans-serif';};
-    var best=null, bb, w, h, size, m;
-    for(size=10; size<=34; size+=2){
-      x.clearRect(0,0,W,H);
-      x.font=font(size); x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='#ffffff';
-      x.fillText(name,20,200);
-      m=x.measureText(name);
-      bb=inkBox(x,0,150,Math.min(W,Math.ceil(m.width)+80),80);
-      if(!bb) break;
-      w=bb.x2-bb.x1+1; h=bb.y2-bb.y1+1;
-      if(w>210 || h>15) break;
-      best={size:size,bb:bb,w:w,h:h};
+    var font=function(s){return 'bold '+s+'px -apple-system,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,Arial,sans-serif';};
+    var BODY=11, B=200, CX=123, MID=179;
+    var look=function(t,s){
+      x.clearRect(0,0,W,H); x.font=font(s); x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='#ffffff';
+      x.fillText(t,20,B);
+      var m=x.measureText(t);
+      return inkStats(x,0,B-90,Math.min(W,Math.ceil(m.width)+80),150);
+    };
+    var probe=look(name,40); if(!probe) return '';
+    var inkH=probe.y2-probe.y1+1;
+    var size=Math.round(40*15/Math.max(1,inkH));
+    if(size<16) size=16; if(size>30) size=30;
+    var st, dx, dy, guard=0;
+    for(;;){
+      st=look(name,size); if(!st) return '';
+      dx=Math.round(CX-(st.x1+st.x2+1)/2);
+      dy=Math.round(MID-(st.y1+st.y2+1)/2);
+      var w=st.x2-st.x1+1, top=st.y1+dy, bot=st.y2+dy;
+      if((w<=210 && top>=169 && bot<=189) || guard++>4) break;
+      size=Math.max(11,Math.round(size*(w>210?0.92:0.95)));
     }
-    if(!best) return '';
-    var dx=Math.round(123-(best.bb.x1+best.bb.x2+1)/2);
-    var dy=Math.round(172+(16-best.h)/2)-best.bb.y1;
     x.clearRect(0,0,W,H);
-    x.font=font(best.size); x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='#ffffff';
-    x.fillText(name,20+dx,200+dy);
+    x.font=font(size); x.textAlign='left'; x.textBaseline='alphabetic'; x.fillStyle='#ffffff';
+    x.fillText(name,20+dx,B+dy);
     return c.toDataURL('image/png').split(',')[1];
   }catch(e){ return ''; }
 }
