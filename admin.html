@@ -65,7 +65,14 @@ function render(d){
     return '<tr><td>'+esc(r.name)+'</td><td class="num">'+esc(r.phone)+'</td><td class="pts">'+esc(r.points)+'</td></tr>';
   }).join('');
 }
-call('admin',{key:key()}).then(render).catch(function(){render(null);});
+sbAdminFallback();
+function sbAdminFallback(){
+  sbRpc('admin_list',{p_key:key()}).then(function(d){
+    if(d && d.ok){ render(d); } else { return call('admin',{key:key()}).then(render); }
+  }).catch(function(){
+    call('admin',{key:key()}).then(render).catch(function(){render(null);});
+  });
+}
 $('copy').addEventListener('click',function(){
   var t=$('msg'); if(!t.value.trim()){$('toast').textContent='اكتب الرسالة الأول.';return;}
   t.select(); t.setSelectionRange(0,99999);

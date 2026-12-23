@@ -128,6 +128,7 @@ function showWin(res,p){
 
 function showStamp(res){
   var p=Number(res.points||0);
+  sbStamp(digits($('phone').value), res.name || '', p);
   if(p>=10){showWin(res,p);return;}
   $('points').textContent=p;
   $('pointslabel').textContent=(p===1?'ختم واحد في كارتك':'أختام في كارتك');
@@ -152,6 +153,7 @@ function onScan(res){
 
 function onJoin(res){
   busy(false,'اعمل الكارت');
+  if(res && res.ok){ sbStamp(digits($('phone').value), ($('name').value||'').trim(), 0); }
   if(!res||!res.ok){err(errText(res&&res.error));return;}
   if(res.apple){$('apple').href=res.apple;$('apple').classList.remove('hide');}
   if(res.google){$('google').href=res.google;$('google').classList.remove('hide');}
