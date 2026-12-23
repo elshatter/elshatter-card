@@ -35,9 +35,6 @@ function normPhone(p) {
   return p;
 }
 
-// fire and forget: the customer never waits for the shop's own copy
-function sbStamp(phone, name, points) {
-  try {
-    sbRpc('record_stamp', { p_phone: normPhone(phone), p_name: name || '', p_points: Number(points || 0), p_mp_id: null });
-  } catch (e) {}
-}
+// The shop's own copy of a stamp is written by the edge function, not by the browser.
+function sbStamp() {}
+
