@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة الشاطر — El Shatter</title>
+<meta name="theme-color" content="#0a0a0c">
+<style>
+  :root{--red:#e10600;--red2:#ff2a20;--bg:#0a0a0c;--card:#141418;--line:#2a2a31;--txt:#f5f5f7;--dim:#a2a2ad}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#08080a;color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+  .wrap{max-width:480px;margin:0 auto;padding:18px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+  .wordmark{font-weight:800;font-size:22px}.wordmark b{color:var(--red2);font-style:italic}
+  .wordmark small{display:block;font-size:10.5px;letter-spacing:2px;color:var(--dim);font-weight:500}
+  .badge{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:5px 10px}
+  h1{font-size:17px;margin:0 0 12px}
+  .search{display:flex;gap:8px}
+  input{flex:1;padding:14px;border-radius:12px;border:1px solid var(--line);background:#101014;color:var(--txt);font-size:16px;font-family:inherit}
+  input:focus{outline:none;border-color:var(--red)}
+  button{font-family:inherit;cursor:pointer;border:0;border-radius:12px;font-weight:800}
+  .go{padding:0 18px;background:linear-gradient(180deg,var(--red2),var(--red));color:#fff;font-size:15px}
+  .msg{margin-top:12px;font-size:14px;min-height:18px;color:var(--dim)}
+  .msg.err{color:#ff6b62}
+  .panel{display:none;margin-top:18px;background:linear-gradient(180deg,#17171c,#101013);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .panel.on{display:block}
+  .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .pname{font-size:20px;font-weight:800;line-height:1.2}
+  .pphone{font-size:13px;color:var(--dim);margin-top:3px;direction:ltr;text-align:right}
+  .bigcount{text-align:center;min-width:70px}
+  .bigcount .l{font-size:10px;letter-spacing:1.6px;color:var(--dim)}
+  .bigcount .v{font-size:34px;font-weight:800;line-height:1}
+  .circles{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:16px 0 6px}
+  .circles i{width:24px;height:24px;border-radius:50%;border:1.6px solid #5a5a66;display:block}
+  .circles i.on{border-color:var(--red2);background:var(--red2);box-shadow:0 0 10px rgba(255,42,32,.6)}
+  .ready{margin:10px 0 0;text-align:center;font-size:14px;font-weight:700;color:#ffd400}
+  .acts{display:flex;gap:10px;margin-top:16px}
+  .acts button{flex:1;padding:16px;font-size:16px}
+  .stamp{background:linear-gradient(180deg,var(--red2),var(--red));color:#fff}
+  .stamp:disabled{opacity:.4}
+  .redeem{background:#1e1e24;color:#ffd400;border:1px solid #3a3a44}
+  .redeem:disabled{opacity:.35}
+  .list{margin-top:22px}
+  .list h2{font-size:13px;color:var(--dim);letter-spacing:1px;margin:0 0 10px;font-weight:600}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#101014;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+  .row .rn{font-weight:700;font-size:15px}
+  .row .rp{font-size:12px;color:var(--dim);direction:ltr;text-align:right}
+  .row .rc{font-weight:800;font-size:16px;color:var(--red2);min-width:34px;text-align:center}
+  .foot{text-align:center;color:#5c5c66;font-size:11.5px;margin-top:26px;line-height:1.7}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:26px;background:#1c1c22;border:1px solid var(--line);color:#fff;
+         padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="wordmark"><b>El</b>Shatter<small>PRINT &amp; CUT SHOP</small></div>
+    <div class="badge" id="badge">لوحة الشاطر</div>
+  </header>
+
+  <h1>زوّد ختم لعميل</h1>
+  <div class="search">
+    <input id="q" inputmode="tel" placeholder="رقم الموبايل أو اسم العميل">
+    <button class="go" id="find">دوّر</button>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <div class="panel" id="panel">
+    <div class="ptop">
+      <div>
+        <div class="pname" id="p-name">—</div>
+        <div class="pphone" id="p-phone"></div>
+      </div>
+      <div class="bigcount"><div class="l">STAMPS</div><div class="v" id="p-count">0</div></div>
+    </div>
+    <div class="circles" id="p-circles"></div>
+    <div class="ready" id="p-ready" style="display:none">🎁 الهدية جاهزة — استلمها من العميل</div>
+    <div class="acts">
+      <button class="stamp" id="stamp">＋ زوّد ختم</button>
+      <button class="redeem" id="redeem">استبدل الهدية</button>
+    </div>
+  </div>
+
+  <div class="list">
+    <h2>آخر العملاء</h2>
+    <div id="rows"></div>
+  </div>
+
+  <div class="foot">El Shatter · كارت الشاطر</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var API = 'https://xhldbraabjgonhwcxujl.supabase.co/functions/v1/ww';
+var $ = function (id) { return document.getElementById(id); };
+
+function getKey() {
+  var u = new URLSearchParams(location.search);
+  var k = u.get('k');
+  if (k) { try { localStorage.setItem('es_ww_admin', k); } catch (e) {} return k; }
+  try { return localStorage.getItem('es_ww_admin') || ''; } catch (e) { return ''; }
+}
+var KEY = getKey();
+
+function call(body) {
+  return fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8', 'x-admin-key': KEY },
+    body: JSON.stringify(body),
+    redirect: 'follow'
+  }).then(function (r) { return r.json(); });
+}
+
+function toast(t) {
+  var el = $('toast'); el.textContent = t; el.classList.add('on');
+  setTimeout(function () { el.classList.remove('on'); }, 2200);
+}
+
+function drawCircles(el, n) {
+  el.innerHTML = '';
+  for (var i = 0; i < 10; i++) {
+    var s = document.createElement('i');
+    if (i < n) s.className = 'on';
+    el.appendChild(s);
+  }
+}
+
+var current = null;
+
+function render(m) {
+  current = m;
+  $('panel').classList.add('on');
+  $('p-name').textContent = m.name;
+  $('p-phone').textContent = m.phone;
+  $('p-count').textContent = m.count;
+  drawCircles($('p-circles'), m.count);
+  var ready = m.count >= 10;
+  $('p-ready').style.display = ready ? 'block' : 'none';
+  $('stamp').disabled = ready;
+  $('redeem').disabled = !ready;
+  $('stamp').textContent = ready ? 'الكارت كامل' : '＋ زوّد ختم';
+}
+
+function search(term) {
+  if (!term) { $('msg').textContent = 'اكتب رقم أو اسم'; return; }
+  $('msg').className = 'msg';
+  $('msg').textContent = 'بندوّر…';
+  call({ action: 'list', q: term }).then(function (r) {
+    if (!r.ok) {
+      $('msg').className = 'msg err';
+      $('msg').textContent = r.error === 'forbidden' ? 'المفتاح مش صح' : 'حصلت مشكلة';
+      return;
+    }
+    if (!r.members.length) {
+      $('msg').textContent = 'مفيش عميل بالرقم ده';
+      $('panel').classList.remove('on');
+      return;
+    }
+    $('msg').textContent = '';
+    render(r.members[0]);
+    showRows(r.members);
+  });
+}
+
+function showRows(members) {
+  var box = $('rows'); box.innerHTML = '';
+  members.forEach(function (m) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div><div class="rn"></div><div class="rp"></div></div><div class="rc"></div>';
+    row.querySelector('.rn').textContent = m.name;
+    row.querySelector('.rp').textContent = m.phone + ' · ' + m.code;
+    row.querySelector('.rc').textContent = m.count + '/10';
+    row.addEventListener('click', function () {
+      call({ action: 'get', phone: m.phone }).then(function (r) { if (r.ok) render(r.member); });
+    });
+    box.appendChild(row);
+  });
+}
+
+function reloadList() {
+  call({ action: 'list', q: '' }).then(function (r) {
+    if (r.ok) showRows(r.members);
+  });
+}
+
+$('find').addEventListener('click', function () { search($('q').value.trim()); });
+$('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') search($('q').value.trim()); });
+
+$('stamp').addEventListener('click', function () {
+  if (!current) return;
+  $('stamp').disabled = true;
+  call({ action: 'stamp', phone: current.phone }).then(function (r) {
+    if (!r.ok) { $('stamp').disabled = false; toast(r.error === 'forbidden' ? 'المفتاح مش صح' : 'حصلت مشكلة'); return; }
+    render(r.member);
+    reloadList();
+    toast(r.full ? 'الكارت كامل بالفعل' : 'اتزوّد ختم ✓');
+  });
+});
+
+$('redeem').addEventListener('click', function () {
+  if (!current) return;
+  if (!confirm('استبدال الهدية؟ الكارت هيبدأ من صفر تاني.')) return;
+  $('redeem').disabled = true;
+  call({ action: 'redeem', phone: current.phone }).then(function (r) {
+    if (!r.ok) { $('redeem').disabled = false; toast('حصلت مشكلة'); return; }
+    render(r.member);
+    reloadList();
+    toast('اتسجلت الهدية، الكارت بقى صفر');
+  });
+});
+
+if (!KEY) {
+  $('msg').className = 'msg err';
+  $('msg').textContent = 'افتح اللينك بالمفتاح بتاع المحل';
+} else {
+  reloadList();
+}
+</script>
+</body>
+</html>

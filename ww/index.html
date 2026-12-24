@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كارت الشاطر — El Shatter</title>
+<meta name="theme-color" content="#0a0a0c">
+<style>
+  :root{--red:#e10600;--red2:#ff2a20;--bg:#0a0a0c;--card:#141418;--line:#2a2a31;--txt:#f5f5f7;--dim:#a2a2ad}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2a0403 0%,#0a0a0c 55%,#050506 100%);color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+  .wrap{max-width:440px;margin:0 auto;padding:22px 18px 40px}
+  .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px}
+  .wordmark{font-weight:800;font-size:30px;letter-spacing:-.5px}
+  .wordmark b{color:var(--red2);font-style:italic}
+  .tag{text-align:center;color:var(--dim);font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase}
+  .rule{height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);margin:14px 0 20px}
+  h1{font-size:21px;text-align:center;margin:0 0 6px;font-weight:700}
+  .sub{text-align:center;color:var(--dim);font-size:14px;line-height:1.6;margin:0 0 18px}
+  .cardbox{background:linear-gradient(180deg,#17171c,#101013);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 18px}
+  .cardtop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+  .cardtop .t{font-weight:800;font-size:17px}
+  .cardtop .t b{color:var(--red2);font-style:italic}
+  .stampsnum{text-align:center;min-width:64px}
+  .stampsnum .l{font-size:10px;letter-spacing:1.6px;color:var(--dim)}
+  .stampsnum .v{font-size:26px;font-weight:800;line-height:1.1}
+  .circles{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:6px 0 14px}
+  .circles i{width:22px;height:22px;border-radius:50%;border:1.6px solid #5a5a66;display:block}
+  .circles i.on{border-color:var(--red2);background:var(--red2);box-shadow:0 0 10px rgba(255,42,32,.6)}
+  .mid{text-align:center;font-weight:800;font-size:19px;margin:2px 0 0}
+  .mid small{display:block;font-weight:500;font-size:12px;color:var(--dim);letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+  .gift{display:flex;align-items:center;gap:12px;border:1.6px solid var(--red);border-radius:14px;padding:12px 14px;margin-top:16px;background:rgba(225,6,0,.06)}
+  .gift .ico{font-size:26px;line-height:1}
+  .gift .tx{font-size:14px;font-weight:700;line-height:1.45}
+  .gift .tx span{display:block;font-weight:400;font-size:11.5px;color:var(--dim);margin-top:2px}
+  label{display:block;font-size:13px;color:var(--dim);margin:14px 0 6px}
+  input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#101014;color:var(--txt);font-size:16px;font-family:inherit}
+  input:focus{outline:none;border-color:var(--red)}
+  button.main{width:100%;margin-top:18px;padding:16px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--red2),var(--red));
+       color:#fff;font-size:17px;font-weight:800;font-family:inherit;cursor:pointer}
+  button.main:disabled{opacity:.55}
+  .msg{margin-top:14px;font-size:14px;text-align:center;min-height:20px}
+  .msg.err{color:#ff6b62}
+  .ok{display:none;text-align:center}
+  .ok h2{font-size:20px;margin:8px 0 4px}
+  .ok p{color:var(--dim);font-size:14px;margin:0 0 16px}
+  a.wallet{display:block;padding:16px;border-radius:14px;background:#fff;color:#000;text-decoration:none;font-weight:800;font-size:17px;margin-bottom:10px}
+  a.wallet.g{background:#1a73e8;color:#fff}
+  .code{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:1.5px;color:var(--dim);margin-top:10px}
+  .foot{text-align:center;color:#6a6a75;font-size:12px;margin-top:26px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="wordmark"><b>El</b>Shatter</div></div>
+  <div class="tag">Print &amp; Cut Shop</div>
+  <div class="rule"></div>
+
+  <div id="form-panel">
+    <h1>كارت الشاطر</h1>
+    <p class="sub">اكتب اسمك ورقم موبايلك، والكارت بيتضاف على محفظة الموبايل.<br>كل زيارة = ختم. 10 أختام = هدية مجانية.</p>
+
+    <div class="cardbox">
+      <div class="cardtop">
+        <div class="t"><b>El</b>Shatter</div>
+        <div class="stampsnum"><div class="l">STAMPS</div><div class="v">0</div></div>
+      </div>
+      <div class="circles">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="mid">إنجازي<small>My Rewards</small></div>
+      <div class="gift">
+        <div class="ico">🎁</div>
+        <div class="tx">عند 10 زيارات هدية مجانية<span>Free gift at 10 visits</span></div>
+      </div>
+    </div>
+
+    <label for="name">الاسم</label>
+    <input id="name" autocomplete="name" placeholder="اكتب اسمك">
+    <label for="phone">رقم الموبايل</label>
+    <input id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+    <button class="main" id="go">اعمل الكارت</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div id="ok-panel" class="ok">
+    <div style="font-size:44px">✅</div>
+    <h2 id="ok-name">كارتك جاهز</h2>
+    <p>اضغط على المحفظة اللي عندك، والكارت بيتضاف على طول.</p>
+    <a class="wallet" id="apple" href="#"> Add to Apple Wallet</a>
+    <a class="wallet g" id="google" href="#" style="display:none"> Add to Google Wallet</a>
+    <div class="code" id="ok-code"></div>
+    <div class="msg" id="ok-msg"></div>
+  </div>
+
+  <div class="foot">
+    El Shatter — Print &amp; Cut Shop<br>
+    01105140603 · 01105140602
+  </div>
+</div>
+
+<script>
+var API = 'https://xhldbraabjgonhwcxujl.supabase.co/functions/v1/ww';
+var $ = function (id) { return document.getElementById(id); };
+
+function call(body) {
+  return fetch(API, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(body),
+    redirect: 'follow'
+  }).then(function (r) { return r.json(); });
+}
+
+function show(member) {
+  $('form-panel').style.display = 'none';
+  $('ok-panel').style.display = 'block';
+  $('ok-name').textContent = 'أهلاً ' + member.name;
+  $('apple').href = member.shareUrl;
+  if (member.googleUrl) { $('google').href = member.googleUrl; $('google').style.display = 'block'; }
+  $('ok-code').textContent = 'كود الكارت: ' + member.code;
+  if (member.count > 0) {
+    $('ok-msg').textContent = 'عندك ' + member.count + ' أختام على الكارت.';
+  }
+  window.scrollTo(0, 0);
+}
+
+$('go').addEventListener('click', function () {
+  var name = $('name').value.trim();
+  var phone = $('phone').value.trim();
+  $('msg').className = 'msg';
+  if (name.length < 2) { $('msg').textContent = 'اكتب اسمك الأول'; $('msg').className = 'msg err'; return; }
+  var digits = phone.replace(/[^0-9]/g, '');
+  if (digits.length < 10) { $('msg').textContent = 'رقم الموبايل ناقص'; $('msg').className = 'msg err'; return; }
+  $('go').disabled = true;
+  $('msg').textContent = 'بنجهز الكارت…';
+  call({ action: 'join', name: name, phone: phone }).then(function (r) {
+    $('go').disabled = false;
+    if (!r.ok) {
+      $('msg').textContent = r.error === 'phone' ? 'رقم الموبايل مش صح' : 'حصلت مشكلة، جرّب تاني';
+      $('msg').className = 'msg err';
+      return;
+    }
+    show(r.member);
+  }).catch(function () {
+    $('go').disabled = false;
+    $('msg').textContent = 'النت واقع، جرّب تاني';
+    $('msg').className = 'msg err';
+  });
+});
+</script>
+</body>
+</html>
